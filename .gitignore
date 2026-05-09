@@ -1,0 +1,13 @@
+
+train/
+data_splits/
+resize_clahe_512/
+
+# Loại bỏ các file dữ liệu 
+*.zip
+*.csv
+
+# Loại bỏ các thư mục của Python/VSCode
+__pycache__/
+.vscode/
+.ipynb_checkpoints/
