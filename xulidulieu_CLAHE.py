@@ -4,9 +4,9 @@ import pandas as pd
 from tqdm import tqdm
 from concurrent.futures import ProcessPoolExecutor
 
-# --- CẤU HÌNH ---
-INPUT_DIR = r'D:\DATN\code\train'  # Thư mục chứa ảnh .png
-OUTPUT_DIR = r'D:\DATN\code\resize_clahe_512' 
+# đường dẫn
+INPUT_DIR = r'D:\DATN\code\data'  # Thư mục ảnh
+OUTPUT_DIR = r'D:\DATN\code\data_processed' 
 IMG_SIZE = 512
 
 if not os.path.exists(OUTPUT_DIR):
@@ -48,10 +48,10 @@ if __name__ == "__main__":
     df = pd.read_csv('train_processed.csv')
     image_ids = df['image_id'].unique()
 
-    print(f"🚀 Đang xử lý {len(image_ids)} ảnh bằng đa nhân CPU...")
+    print(f" Đang xử lý {len(image_ids)} ảnh ")
     
     # Chạy đa nhân để tăng tốc độ gấp 4-8 lần
     with ProcessPoolExecutor() as executor:
         list(tqdm(executor.map(process_single_image, image_ids), total=len(image_ids)))
 
-    print(f"✅ Đã xong! Kiểm tra ảnh tại: {OUTPUT_DIR}")
+    print(f" Đã xong! Kiểm tra ảnh tại: {OUTPUT_DIR}")

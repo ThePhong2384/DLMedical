@@ -1,8 +1,9 @@
 
-train/
-data_splits/
-resize_clahe_512/
-
+data/
+data_splits_csv/
+data_processed/
+AnhDaPhanLoai/
+code_Huanluyen/
 # Loại bỏ các file dữ liệu 
 *.zip
 *.csv

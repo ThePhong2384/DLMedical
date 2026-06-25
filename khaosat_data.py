@@ -1,9 +1,9 @@
 import pandas as pd
 
 # 1. Đọc file đã xử lý
-df_processed = pd.read_csv('train_processed.csv')
+df_processed = pd.read_csv('data.csv')
 
-# 2. Danh sách tên bệnh (Dựa theo chuẩn bộ dữ liệu VinBigData)
+# 2. Danh sách tên bệnh 
 class_names = [
     "Aortic enlargement", "Atelectasis", "Calcification", "Cardiomegaly", 
     "Consolidation", "ILD", "Infiltration", "Lung Opacity", 
